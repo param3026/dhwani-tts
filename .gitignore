@@ -1,0 +1,39 @@
+# Piper voice models and runtime (too large for git — download separately)
+piper/models/
+piper/runtime/
+
+# Generated audio output
+audio/
+
+# User input text files
+input/
+
+# Application logs
+logs/
+
+# Backup / retired files
+backup/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+
+# Claude Code local config
+.claude/
+
+# Misc
+.env
+*.log
+.DS_Store
+Thumbs.db
+voices_index.json

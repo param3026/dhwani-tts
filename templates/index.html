@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0c1a">
+  <title>Dhwani — Indian Voice Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%23e879a0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4'  y='13' width='3.5' height='6'  rx='1.75' fill='white' opacity='.45'/%3E%3Crect x='9'  y='8'  width='3.5' height='16' rx='1.75' fill='white' opacity='.7'/%3E%3Crect x='14' y='3'  width='4'   height='26' rx='2'    fill='white'/%3E%3Crect x='19.5' y='8'  width='3.5' height='16' rx='1.75' fill='white' opacity='.7'/%3E%3Crect x='24.5' y='13' width='3.5' height='6'  rx='1.75' fill='white' opacity='.45'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/fontawesome/all.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="navbar app-navbar" aria-label="Application header">
+      <div class="container-fluid container-xl px-3 px-md-4">
+        <a class="navbar-brand d-flex align-items-center gap-3 m-0" href="#" aria-label="Dhwani — Indian Voice Studio">
+          <span class="brand-mark">
+            <svg class="brand-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="1"   y="8"  width="2.5" height="4"  rx="1.25" fill="white" opacity=".45"/>
+              <rect x="5"   y="4"  width="2.5" height="12" rx="1.25" fill="white" opacity=".7"/>
+              <rect x="8.75" y="1" width="2.5" height="18" rx="1.25" fill="white"/>
+              <rect x="12.5" y="4" width="2.5" height="12" rx="1.25" fill="white" opacity=".7"/>
+              <rect x="16.5" y="8" width="2.5" height="4"  rx="1.25" fill="white" opacity=".45"/>
+            </svg>
+          </span>
+          <span>
+            <span class="d-block brand-title">Dhwani</span>
+            <span class="d-block brand-subtitle">ध्वनि · Indian Voice Studio</span>
+          </span>
+        </a>
+      </div>
+    </nav>
+
+    <main class="workspace">
+      <div class="container-fluid container-xl px-3 px-md-4">
+        <div class="row g-3 g-lg-4">
+
+          <!-- Left column: Source text + Cleaned preview -->
+          <section class="col-lg-7" aria-labelledby="sourceHeading">
+
+            <!-- Source text card -->
+            <div class="surface-card">
+              <div class="section-head d-flex align-items-center justify-content-between p-3 p-md-4">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="section-number">01</span>
+                  <h1 id="sourceHeading" class="section-title">Source text</h1>
+                </div>
+                <button id="sourceToggle" class="btn btn-sm btn-light border" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#sourceContent"
+                  aria-expanded="true" aria-controls="sourceContent" title="Minimize source text">
+                  <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <div id="sourceContent" class="collapse show">
+                <div class="p-3 p-md-4">
+                  <label id="uploadZone" class="upload-zone d-flex align-items-center justify-content-center gap-3 mb-3" for="fileInput">
+                    <i class="fa-solid fa-cloud-arrow-up fs-5" aria-hidden="true"></i>
+                    <span id="uploadLabelText" class="fw-semibold">Choose or drop a text file</span>
+                    <span class="text-secondary small">.txt&thinsp;·&thinsp;.md</span>
+                  </label>
+                  <input id="fileInput" type="file" accept=".txt,.md,text/plain,text/markdown" hidden>
+
+                  <div class="d-flex align-items-center justify-content-between mb-2">
+                    <label class="form-label mb-0" for="sourceText">Paste or edit text</label>
+                    <span id="wordCount" class="word-count">0 words</span>
+                  </div>
+                  <textarea id="sourceText" class="form-control font-monospace" rows="12"
+                    placeholder="Paste a story or narration here..."></textarea>
+
+                  <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button id="cleanButton" class="btn btn-outline-secondary" type="button">
+                      <i class="fa-solid fa-broom me-2" aria-hidden="true"></i>Clean text
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cleaned preview card (shown after cleaning) -->
+            <div id="cleanedWrap" class="surface-card mt-3" hidden>
+              <div class="section-head d-flex align-items-center justify-content-between p-3 p-md-4">
+                <span class="cleaned-label">
+                  <i class="fa-solid fa-check-double me-2" aria-hidden="true"></i>Cleaned preview
+                </span>
+                <button id="copyCleaned" class="btn btn-sm btn-light border" type="button"
+                  aria-label="Copy cleaned text" title="Copy cleaned text">
+                  <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="p-3 p-md-4">
+                <textarea id="cleanedText" class="form-control cleaned-textarea"
+                  rows="12" spellcheck="false"
+                  placeholder="Cleaned text will appear here…"></textarea>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- Right column: Voice settings + Player -->
+          <section class="col-lg-5" aria-labelledby="settingsHeading">
+
+            <!-- Voice settings card -->
+            <div class="surface-card">
+              <div class="section-head d-flex align-items-center justify-content-between p-3 p-md-4">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="section-number">02</span>
+                  <h2 id="settingsHeading" class="section-title">Voice settings</h2>
+                </div>
+                <button id="voiceToggle" class="btn btn-sm btn-light border" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#voiceContent"
+                  aria-expanded="true" aria-controls="voiceContent" title="Minimize voice settings">
+                  <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <div id="voiceContent" class="collapse show">
+                <div class="p-3 p-md-4">
+                  <div class="row g-3">
+                    <div class="col-sm-6">
+                      <label class="form-label" for="language">Language</label>
+                      <select id="language" class="form-select">
+                        <option value="marathi">Marathi</option>
+                        <option value="hindi">Hindi</option>
+                        <option value="bengali">Bengali</option>
+                        <option value="malayalam">Malayalam</option>
+                        <option value="telugu">Telugu</option>
+                        <option value="urdu">Urdu</option>
+                      </select>
+                    </div>
+                    <div class="col-sm-6">
+                      <label class="form-label" for="gender">Gender</label>
+                      <select id="gender" class="form-select">
+                        <option value="any">Any</option>
+                        <option value="female">Female</option>
+                        <option value="male">Male</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label" for="artist">Speaker</label>
+                      <select id="artist" class="form-select">
+                        <option value="">Recommended</option>
+                      </select>
+                    </div>
+                    <div class="col-sm-6">
+                      <label class="form-label" for="format">Output format</label>
+                      <select id="format" class="form-select">
+                        <option value="wav">WAV</option>
+                        <option value="mp3">MP3</option>
+                      </select>
+                    </div>
+                    <div class="col-sm-6">
+                      <label class="form-label" for="mp3Bitrate">MP3 quality</label>
+                      <select id="mp3Bitrate" class="form-select">
+                        <option value="128k">128 kbps</option>
+                        <option value="192k" selected>192 kbps</option>
+                        <option value="256k">256 kbps</option>
+                        <option value="320k">320 kbps</option>
+                      </select>
+                    </div>
+
+                    <!-- Advanced synthesis collapse -->
+                    <div class="col-12">
+                      <button class="btn btn-outline-secondary w-100 d-flex justify-content-between align-items-center"
+                        type="button" data-bs-toggle="collapse" data-bs-target="#advancedSettings" aria-expanded="false">
+                        <span><i class="fa-solid fa-sliders me-2" aria-hidden="true"></i>Advanced synthesis</span>
+                        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                      </button>
+                      <div id="advancedSettings" class="collapse mt-3">
+                        <div class="row g-3">
+                          <div class="col-4">
+                            <label class="form-label" for="noiseScale">Noise</label>
+                            <input id="noiseScale" class="form-control" type="number" min="0" max="1.5" step="0.01" value="0.5">
+                          </div>
+                          <div class="col-4">
+                            <label class="form-label" for="noiseW">Width</label>
+                            <input id="noiseW" class="form-control" type="number" min="0" max="1.5" step="0.001" value="0.333">
+                          </div>
+                          <div class="col-4">
+                            <label class="form-label" for="maxChars">Chunk</label>
+                            <input id="maxChars" class="form-control" type="number" min="50" max="500" step="10" value="180">
+                          </div>
+                          <div class="col-12">
+                            <div class="form-check">
+                              <input id="normalize" class="form-check-input" type="checkbox" checked>
+                              <label class="form-check-label" for="normalize">Normalize audio</label>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Sliders -->
+                    <div class="col-12 range-row">
+                      <label class="form-label mb-1" for="speed">Speed</label>
+                      <output id="speedOut" class="range-value">1.00×</output>
+                      <input id="speed" class="form-range" type="range" min="0.5" max="1.6" step="0.05" value="1">
+                    </div>
+                    <div class="col-12 range-row">
+                      <label class="form-label mb-1" for="pause">Sentence pause</label>
+                      <output id="pauseOut" class="range-value">0.25 s</output>
+                      <input id="pause" class="form-range" type="range" min="0" max="2" step="0.05" value="0.25">
+                    </div>
+                    <div class="col-12 range-row">
+                      <label class="form-label mb-1" for="volume">Volume</label>
+                      <output id="volumeOut" class="range-value">100%</output>
+                      <input id="volume" class="form-range" type="range" min="0.1" max="1.5" step="0.05" value="1">
+                    </div>
+                  </div>
+
+                  <button id="generateButton" class="btn btn-primary w-100 mt-4" type="button">
+                    <i class="fa-solid fa-wand-magic-sparkles me-2" aria-hidden="true"></i>Generate audio
+                  </button>
+
+                  <div id="progressCard" class="progress-card p-3 mt-3" hidden>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span id="progressMessage" class="small">Preparing...</span>
+                      <strong id="progressPercent">0%</strong>
+                    </div>
+                    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                      <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Audio player card (shown after generation) -->
+            <div id="playerCard" class="player-card mt-3" hidden>
+              <audio id="audioPlayer" preload="metadata"></audio>
+
+              <div class="player-header">
+                <div>
+                  <div class="player-label">Generated audio</div>
+                  <div id="durationLabel" class="player-duration">0.0 seconds</div>
+                </div>
+                <a id="downloadButton" class="btn-download" href="#" download>
+                  <i class="fa-solid fa-download" aria-hidden="true"></i>Download
+                </a>
+              </div>
+
+              <div class="seek-bar-wrap">
+                <input id="seekBar" class="seek-bar" type="range" min="0" max="100" value="0" aria-label="Audio position">
+              </div>
+
+              <div class="player-controls">
+                <div class="transport-group">
+                  <button id="rewindBtn" class="transport-btn" type="button"
+                    aria-label="Rewind 10 seconds" title="Rewind 10s">
+                    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                    <span class="rewind-hint" aria-hidden="true">10</span>
+                  </button>
+                  <button id="playPauseBtn" class="transport-btn transport-primary" type="button" aria-label="Play">
+                    <i class="fa-solid fa-play" aria-hidden="true"></i>
+                  </button>
+                  <button id="stopButton" class="transport-btn" type="button" aria-label="Stop">
+                    <i class="fa-solid fa-stop" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <span id="timeLabel" class="player-time">0:00 / 0:00</span>
+                <span id="speedBadge" class="player-speed-badge">1.0×</span>
+              </div>
+            </div>
+
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <div class="toast-container">
+      <div id="errorToast" class="toast align-items-center text-bg-danger border-0"
+        role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+          <div id="errorMessage" class="toast-body"></div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto"
+            data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
